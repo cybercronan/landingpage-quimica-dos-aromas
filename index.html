@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Química Aromática: A Natureza e os Óleos Essenciais. Neste curso imersivo, você navegará pelo universo fascinante das plantas aromáticas, desvendando a ciência por trás de cada aroma.">
+<meta name="theme-color" content="#18301F">
+<title>Química Aromática: A Natureza e os Óleos Essenciais | Mestra Natureza</title>
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Química Aromática: A Natureza e os Óleos Essenciais">
+<meta property="og:description" content="Neste curso imersivo, você navegará pelo universo fascinante das plantas aromáticas, desvendando a ciência por trás de cada aroma.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --sand:#F4EFE5;
+    --sand-alt:#EAE1D0;
+    --cream:#FFFDF8;
+    --forest-deep:#16301F;
+    --forest:#234A30;
+    --forest-soft:#2F5A3C;
+    --sage:#5C7F5F;
+    --sage-line:rgba(120,160,123,.45);
+    --clay:#B97237; /* Slightly more golden/amber to reflect essential oils */
+    --clay-hover:#965620;
+    --gold:#C49A53;
+    --ink:#322F29;
+    --ink-soft:#5E594E;
+    --on-dark:#ECE4D4;
+    --on-dark-soft:rgba(236,228,212,.74);
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --sans:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --mono:'Courier New',ui-monospace,monospace;
+    --shadow-sm:0 4px 18px rgba(31,46,33,.06);
+    --shadow-md:0 14px 40px rgba(31,46,33,.10);
+    --shadow-lg:0 26px 60px rgba(22,48,31,.20);
+    --shadow-xl:0 32px 70px rgba(22,48,31,.25);
+    --ease:cubic-bezier(.4,0,.2,1);
+    --maxw:1180px;
+    --radius:18px;
+    --radius-sm:12px;
+    --radius-lg:24px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+
+  body{
+    font-family:var(--sans);
+    background-color:var(--sand);
+    color:var(--ink);
+    font-weight:400;
+    line-height:1.7;
+    font-size:clamp(0.94rem,1.2vw,1rem);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    opacity:.04;
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1,h2,h3,h4{font-family:var(--serif);color:var(--forest);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+  h1{font-weight:300}
+  p{font-size:clamp(1rem,1.3vw,1.06rem);color:var(--ink-soft);line-height:1.8;max-width:65ch}
+  p:last-child{margin-bottom:0}
+  strong{color:var(--ink);font-weight:600}
+  em{font-style:italic}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block;height:auto}
+  ::selection{background:var(--sage);color:#fff}
+
+  :focus-visible{outline:3px solid var(--clay);outline-offset:4px;border-radius:6px;box-shadow:0 0 0 6px rgba(185,114,55,.15)}
+
+  .skip-link{
+    position:absolute;top:-100%;left:50%;transform:translateX(-50%);
+    background:var(--forest);color:#fff;padding:12px 24px;border-radius:var(--radius-sm);
+    font-weight:600;z-index:200;transition:top .3s var(--ease);
+  }
+  .skip-link:focus{top:12px}
+
+  button,a{cursor:pointer}
+  .btn,.nav-links a,.faq-item summary,.perfil,.ben,.mod,.d-card,.dep{cursor:pointer}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,48px);position:relative;z-index:2}
+
+  section{padding:clamp(4rem,8vw,7rem) 0;position:relative;z-index:2}
+
+  .kicker{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--sans);font-size:.72rem;font-weight:600;
+    text-transform:uppercase;letter-spacing:.28em;color:var(--forest-soft);
+    margin-bottom:1.3rem;
+  }
+  .kicker::before{content:"";width:30px;height:1px;background:var(--sage)}
+  .kicker.center{justify-content:center}
+
+  .h-section{font-size:clamp(1.9rem,4.2vw,3.2rem);margin-bottom:1rem;line-height:1.1}
+  .h-section .accent{font-style:italic;color:var(--clay);font-weight:400}
+  .lead{font-size:clamp(1.02rem,1.5vw,1.18rem);max-width:60ch;line-height:1.75}
+  .center .lead{margin-left:auto;margin-right:auto}
+  .center{text-align:center}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:12px;
+    background:var(--clay);color:#fff;
+    font-family:var(--sans);font-size:clamp(0.88rem,1.1vw,0.95rem);font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;
+    padding:clamp(16px,2.5vw,18px) clamp(32px,5vw,38px);border:none;border-radius:999px;cursor:pointer;
+    min-height:52px;
+    transition:background .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease);
+    box-shadow:0 10px 26px rgba(185,114,55,.28);
+    cursor:pointer;
+  }
+  .btn svg{width:18px;height:18px;transition:transform .3s var(--ease);flex-shrink:0}
+  .btn:hover{background:var(--clay-hover);transform:translateY(-2px);box-shadow:0 14px 32px rgba(185,114,55,.35)}
+  .btn:hover svg{transform:translateX(4px)}
+  .btn:active{transform:translateY(0) scale(0.98)}
+  .btn-ghost{
+    background:rgba(255,255,255,.10);color:var(--on-dark);
+    border:1px solid rgba(236,228,212,.40);box-shadow:none;
+    backdrop-filter:blur(8px);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.18);box-shadow:none;transform:translateY(-1px)}
+
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:clamp(14px,2vw,18px) clamp(20px,5vw,48px);
+    transition:background .35s var(--ease),box-shadow .35s var(--ease),padding .35s var(--ease);
+  }
+  .nav.scrolled{
+    background:rgba(244,239,229,.92);
+    backdrop-filter:blur(16px);
+    box-shadow:0 2px 12px rgba(31,46,33,.08);
+    padding-top:clamp(10px,1.5vw,12px);padding-bottom:clamp(10px,1.5vw,12px);
+  }
+  .brand{display:flex;align-items:center;gap:0;color:#fff;transition:color .35s var(--ease)}
+  .nav.scrolled .brand{color:var(--forest)}
+  .brand-logo{
+    width:clamp(88px,10vw,185.92px);height:clamp(88px,10vw,104px);object-fit:contain;flex-shrink:0;
+    transition:all .35s var(--ease);
+  }
+
+  .nav-links{display:flex;align-items:center;gap:4px;
+    background:rgba(255,255,255,.10);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px;}
+  .nav.scrolled .nav-links{background:rgba(255,255,255,.60);border-color:var(--sage-line)}
+  .nav-links a{
+    font-size:clamp(0.82rem,1vw,0.88rem);font-weight:500;color:rgba(255,255,255,.92);
+    padding:9px 16px;border-radius:999px;transition:all .3s var(--ease);
+    white-space:nowrap;
+  }
+  .nav.scrolled .nav-links a{color:var(--ink-soft)}
+  .nav-links a:hover{background:var(--forest);color:#fff}
+  .nav.scrolled .nav-links a:hover{background:var(--forest);color:#fff}
+
+  .nav-cta{display:flex;align-items:center;gap:clamp(10px,2vw,14px)}
+  .nav-cta .btn{padding:clamp(11px,1.5vw,13px) clamp(22px,3vw,28px);min-height:46px;font-size:clamp(0.82rem,1vw,0.88rem);box-shadow:0 8px 20px rgba(185,114,55,.28)}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;color:#fff;padding:8px}
+  .nav.scrolled .nav-toggle{color:var(--forest)}
+  .nav-toggle svg{width:28px;height:28px}
+
+  @keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero{
+    position:relative;
+    overflow:hidden;
+    min-height:100vh;min-height:100dvh;
+    display:flex;align-items:center;justify-content:center;
+    padding:clamp(100px,15vh,140px) 0 clamp(60px,10vh,80px);
+    background: var(--forest-deep);
+    color:var(--on-dark);
+  }
+  .hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    transform: scale(1.15);
+    transform-origin: center center;
+    pointer-events: none;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(105deg,rgba(18,40,26,.88) 0%,rgba(18,40,26,.60) 50%,rgba(18,40,26,.35) 100%);
+  }
+  .hero .wrap{
+    max-width:820px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+    animation: heroFadeIn 1.2s var(--ease) forwards;
+  }
+  .hero .kicker{color:#C9D9C0;justify-content:center}
+  .hero .kicker::before{background:#C9D9C0}
+  .hero h1{
+    color:#fff;font-size:clamp(3rem,7.5vw,5.4rem);font-weight:300;
+    margin-bottom:1.2rem;text-shadow:0 2px 24px rgba(0,0,0,.40);line-height:1.08;
+  }
+  .hero h1 em{color:#E9DCC4;font-weight:400}
+  .hero .subhead{
+    font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.7rem);
+    color:#E5DCC9;margin-bottom:1.2rem;font-weight:400;line-height:1.3;
+  }
+  .hero .desc{color:rgba(236,228,212,.88);font-size:clamp(1rem,1.5vw,1.1rem);max-width:58ch;margin:0 auto 2.2rem;line-height:1.75}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:clamp(12px,2vw,16px);align-items:center;justify-content:center}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,28px);margin-top:clamp(24px,4vw,32px);padding-top:clamp(16px,3vw,20px);border-top:1px solid rgba(236,228,212,.22);justify-content:center}
+  .hero-meta div{line-height:1.2}
+  .hero-meta .n{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2rem);color:#fff;font-weight:500}
+  .hero-meta .l{font-size:clamp(0.68rem,0.9vw,0.76rem);letter-spacing:.16em;text-transform:uppercase;color:rgba(236,228,212,.72)}
+
+  .wave{display:block;width:100%;height:auto;position:relative;z-index:2;margin-bottom:-1px;line-height:0}
+  .wave svg{display:block;width:100%;height:clamp(40px,6vw,60px)}
+
+  .conexao{background:var(--sand);text-align:center}
+  .conexao .wrap{max-width:800px}
+  .conexao p{font-family:var(--serif);font-size:clamp(1.2rem,2.4vw,1.7rem);color:var(--forest);font-weight:300;line-height:1.6;margin-bottom:1.2rem}
+  .conexao p:last-child{color:var(--clay);font-style:italic}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+  .o-que-sao{background:var(--sand-alt)}
+  .figure-organic{position:relative}
+  .figure-organic .frame{
+    border-radius:var(--radius-lg) var(--radius-lg) 50% 50% / 4% 4% 24% 24%;
+    overflow:hidden;box-shadow:var(--shadow-md);aspect-ratio:5/6;
+  }
+  .figure-organic .frame img{width:100%;height:100%;object-fit:cover}
+
+  .curso{
+    background:var(--forest-deep);color:var(--on-dark);
+    background-image:radial-gradient(circle at 18px 18px,rgba(255,255,255,.025) 1.5px,transparent 0);
+    background-size:46px 46px;
+  }
+  .curso h2,.curso h3{color:#fff}
+  .curso p{color:var(--on-dark-soft)}
+  .curso .kicker{color:#A9C6A3}.curso .kicker::before{background:#A9C6A3}
+  .curso .lead{margin-bottom:3rem}
+  .destaques{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,24px)}
+  .d-card{
+    background:rgba(255,255,255,.045);border:1px solid rgba(236,228,212,.14);
+    border-radius:var(--radius);padding:clamp(24px,3vw,32px) clamp(22px,3vw,28px);
+    transition:transform .35s var(--ease),background .35s var(--ease),border-color .35s var(--ease);
+    text-align:center;
+  }
+  .d-card:hover{transform:translateY(-5px);background:rgba(255,255,255,.07);border-color:rgba(169,198,163,.5)}
+  .d-icon{
+    width:clamp(48px,6vw,54px);height:clamp(48px,6vw,54px);border-radius:var(--radius-sm);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
+    background:linear-gradient(135deg,var(--sage),var(--forest));
+  }
+  .d-icon svg{width:clamp(22px,3vw,26px);height:clamp(22px,3vw,26px);color:#fff}
+  .d-card h3{font-size:clamp(1.2rem,1.8vw,1.35rem);margin-bottom:.5rem}
+  .d-card p{font-size:clamp(0.92rem,1.2vw,0.98rem);margin:0}
+
+  .modulos{background:var(--sand)}
+  .mod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,3vw,22px);margin-top:clamp(28px,4vw,40px)}
+  .mod{
+    background:var(--cream);border:1px solid var(--sage-line);
+    border-radius:var(--radius);padding:clamp(24px,3vw,32px) clamp(22px,3vw,30px);
+    position:relative;overflow:hidden;
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+  }
+  .mod::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--clay);transform:scaleY(0);transform-origin:top;transition:transform .4s var(--ease)}
+  .mod:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+  .mod:hover::before{transform:scaleY(1)}
+  .mod-num{font-family:var(--mono);font-size:clamp(0.72rem,0.9vw,0.8rem);letter-spacing:.18em;color:var(--clay);text-transform:uppercase;margin-bottom:.5rem;display:block}
+  .mod h3{font-size:clamp(1.25rem,2vw,1.45rem);color:var(--forest);margin-bottom:clamp(14px,2vw,18px)}
+  .mod ul{list-style:none}
+  .mod li{position:relative;padding-left:1.8rem;margin-bottom:.5rem;font-size:clamp(0.9rem,1.1vw,0.97rem);color:var(--ink-soft);line-height:1.6}
+  .mod li::before{
+    content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;
+    background:transparent;border:1.5px solid var(--sage);
+  }
+
+  .para-quem{background:var(--sand-alt)}
+  .perfis{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,22px);margin-top:clamp(28px,4vw,40px)}
+  .perfil{
+    background:var(--cream);border-radius:var(--radius);padding:clamp(26px,3vw,34px) clamp(20px,3vw,26px);text-align:center;
+    border:1px solid var(--sage-line);
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+  }
+  .perfil:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
+  .perfil .p-icon{
+    width:clamp(52px,7vw,60px);height:clamp(52px,7vw,60px);border-radius:50%;margin:0 auto clamp(14px,2vw,18px);
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#9DBE94,var(--forest));
+  }
+  .perfil .p-icon svg{width:clamp(24px,3vw,28px);height:clamp(24px,3vw,28px);color:#fff}
+  .perfil h3{font-size:clamp(1.15rem,1.6vw,1.25rem);color:var(--clay);font-style:italic;margin-bottom:.6rem}
+  .perfil p{font-size:clamp(0.9rem,1.1vw,0.95rem);margin:0}
+
+  .beneficios{background:var(--sand)}
+  .ben-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,24px);margin-top:clamp(28px,4vw,40px)}
+  .ben{
+    background:var(--cream);border-radius:var(--radius);padding:clamp(26px,3vw,34px) clamp(24px,3vw,30px);
+    border:1px solid var(--sage-line);
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);
+    text-align:center;
+  }
+  .ben:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--clay)}
+  .ben .b-icon{
+    width:clamp(44px,6vw,50px);height:clamp(44px,6vw,50px);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin:0 auto clamp(14px,2vw,18px);
+    background:rgba(92,127,95,.14);
+  }
+  .ben .b-icon svg{width:clamp(20px,2.5vw,24px);height:clamp(20px,2.5vw,24px);color:var(--forest)}
+  .ben h3{font-size:clamp(1.2rem,1.7vw,1.3rem);color:var(--forest);margin-bottom:.55rem}
+  .ben p{font-size:clamp(0.92rem,1.1vw,0.97rem);margin:0}
+
+  .depoimentos{
+    background:var(--forest-deep);color:var(--on-dark);
+    background-image:radial-gradient(circle at 18px 18px,rgba(255,255,255,.025) 1.5px,transparent 0);
+    background-size:46px 46px;
+  }
+  .depoimentos h2{color:#fff}
+  .depoimentos .kicker{color:#A9C6A3}.depoimentos .kicker::before{background:#A9C6A3}
+  .dep-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(18px,3vw,24px);margin-top:clamp(28px,4vw,40px);align-items:start}
+  .dep{
+    background:rgba(255,255,255,.045);border:1px solid rgba(236,228,212,.14);
+    border-radius:var(--radius);padding:clamp(32px,4vw,42px) clamp(28px,4vw,38px);position:relative;
+  }
+  .dep .mark-quote{font-family:var(--serif);font-size:clamp(3.5rem,6vw,5rem);line-height:.6;color:var(--clay);opacity:.55;height:clamp(28px,4vw,34px);display:block}
+  .dep p{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,1.5vw,1.18rem);color:var(--on-dark);line-height:1.65;margin:clamp(12px,2vw,16px) 0 clamp(18px,3vw,24px)}
+  .dep.small p{font-size:clamp(0.98rem,1.3vw,1.06rem)}
+  .dep .who{display:flex;align-items:center;gap:clamp(12px,2vw,14px)}
+  .dep .av{
+    width:clamp(40px,5vw,46px);height:clamp(40px,5vw,46px);border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,var(--sage),var(--forest));
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:clamp(1rem,1.3vw,1.1rem);color:#fff;font-weight:600;
+  }
+  .dep .who .nm{font-family:var(--sans);font-weight:600;font-size:clamp(0.88rem,1.1vw,0.95rem);color:#fff;font-style:normal;line-height:1.3}
+  .dep .who .ct{font-family:var(--sans);font-size:clamp(0.72rem,0.9vw,0.8rem);letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark-soft);font-style:normal}
+
+  .investimento{background:var(--sand-alt);text-align:center}
+  .price-card{
+    max-width:540px;margin:clamp(28px,5vw,40px) auto 0;background:var(--cream);
+    border:1px solid var(--sage-line);border-radius:var(--radius-lg);
+    padding:clamp(28px,5vw,40px);box-shadow:var(--shadow-md);
+    transform:rotate(-1deg);transition:transform .4s var(--ease),box-shadow .4s var(--ease);
+  }
+  .price-card:hover{transform:rotate(0);box-shadow:var(--shadow-lg)}
+  .price-card .tag{
+    display:inline-block;background:rgba(185,114,55,.12);color:var(--clay);
+    font-size:clamp(0.68rem,0.9vw,0.76rem);font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+    padding:8px 18px;border-radius:999px;margin-bottom:clamp(14px,2vw,18px);
+  }
+  .price-card h3{font-size:clamp(1.5rem,2.5vw,1.7rem);color:var(--forest);margin-bottom:.4rem}
+  .price-card .desc{font-size:clamp(0.92rem,1.2vw,0.98rem);color:var(--ink-soft);margin-bottom:clamp(18px,3vw,24px)}
+  .price-val{font-family:var(--serif);font-size:clamp(2.8rem,7vw,4.2rem);color:var(--forest);font-weight:600;line-height:1}
+  .price-val small{font-size:clamp(0.95rem,1.2vw,1.1rem);color:var(--ink-soft);font-family:var(--sans);font-weight:500;display:block;margin-bottom:.4rem;letter-spacing:.04em}
+  .price-card .btn{width:100%;margin:clamp(18px,3vw,24px) 0 clamp(14px,2vw,18px)}
+  .pay-list{list-style:none;text-align:left;max-width:320px;margin:0 auto;border-top:1px solid var(--sage-line);padding-top:clamp(14px,2vw,18px)}
+  .pay-list li{position:relative;padding-left:28px;margin-bottom:.55rem;font-size:clamp(0.86rem,1vw,0.94rem);color:var(--ink-soft)}
+  .pay-list li svg{position:absolute;left:0;top:3px;width:clamp(16px,2vw,18px);height:clamp(16px,2vw,18px);color:var(--sage)}
+  .secure{font-size:clamp(0.72rem,0.9vw,0.8rem);color:var(--ink-soft);margin-top:clamp(12px,2vw,16px);display:flex;align-items:center;justify-content:center;gap:7px}
+  .secure svg{width:clamp(14px,1.8vw,15px);height:clamp(14px,1.8vw,15px);color:var(--sage)}
+
+  .faq{background:var(--sand)}
+  .faq .wrap{max-width:800px}
+  .faq-item{border-bottom:1px solid var(--sage-line)}
+  .faq-item summary{
+    list-style:none;cursor:pointer;padding:clamp(16px,2.5vw,20px) clamp(36px,5vw,48px) clamp(16px,2.5vw,20px) 0;position:relative;
+    font-family:var(--serif);font-size:clamp(1.08rem,1.6vw,1.2rem);font-weight:600;color:var(--forest);
+    transition:color .3s var(--ease);
+  }
+  .faq-item summary:hover{color:var(--clay)}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{
+    content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;
+    background:
+      linear-gradient(var(--clay),var(--clay)) center/14px 2px no-repeat,
+      linear-gradient(var(--clay),var(--clay)) center/2px 14px no-repeat;
+    transition:transform .3s var(--ease);
+  }
+  .faq-item[open] summary::after{transform:rotate(45deg)}
+  .faq-item p{padding:0 clamp(36px,5vw,48px) clamp(18px,3vw,24px) 0;margin:0;font-size:clamp(0.94rem,1.2vw,1rem);color:var(--ink-soft);line-height:1.7}
+
+  footer {
+    background: var(--forest-deep);
+    color: var(--on-dark-soft);
+    padding: 3.4rem 0 2.4rem;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+  }
+  footer .brand{justify-content:center;color:#fff;margin-bottom:1rem}
+  footer .brand-logo{opacity:.9}
+  footer p{font-size:.86rem;color:var(--on-dark-soft);margin:0}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  
+  .destaques .reveal:nth-child(2){transition-delay:.1s}
+  .destaques .reveal:nth-child(3){transition-delay:.2s}
+  .perfis .reveal:nth-child(2){transition-delay:.08s}
+  .perfis .reveal:nth-child(3){transition-delay:.16s}
+  .perfis .reveal:nth-child(4){transition-delay:.24s}
+  .ben-grid .reveal:nth-child(2){transition-delay:.08s}
+  .ben-grid .reveal:nth-child(3){transition-delay:.16s}
+  .mod-grid .reveal:nth-child(2){transition-delay:.08s}
+
+  @media(max-width:1024px){
+    .split{grid-template-columns:1fr;gap:clamp(2rem,5vw,3rem)}
+    .figure-organic{order:-1;max-width:420px;margin:0 auto}
+    .destaques,.ben-grid{grid-template-columns:repeat(2,1fr)}
+    .perfis{grid-template-columns:repeat(2,1fr)}
+    .dep-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:768px){
+    .nav-links{display:none}
+    .nav-toggle{display:block}
+    .nav-cta .btn span{display:none}
+    .nav-cta .btn{padding:12px;width:48px;min-height:48px}
+    .mod-grid{grid-template-columns:1fr}
+    .destaques,.ben-grid,.perfis{grid-template-columns:1fr}
+    .hero{padding-top:clamp(90px,18vh,120px)}
+    section{padding:clamp(3.5rem,7vw,5rem) 0}
+    .price-card{transform:none}
+    .mobile-menu.open{display:flex}
+    .wave svg{height:40px}
+  }
+  @media(max-width:480px){
+    .hero h1{font-size:clamp(2.4rem,9vw,3.4rem)}
+    .hero .subhead{font-size:clamp(1.05rem,4vw,1.3rem)}
+    .hero-actions{flex-direction:column;width:100%}
+    .hero-actions .btn{width:100%}
+    .hero-meta{gap:18px}
+    .hero-meta .n{font-size:1.6rem}
+    .btn{min-height:50px;width:100%}
+    .nav-cta .btn{width:46px;min-height:46px}
+  }
+
+  .mobile-menu{
+    display:none;position:fixed;inset:0;z-index:99;
+    background:rgba(18,40,26,.98);backdrop-filter:blur(12px);
+    flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,2vh,12px);
+    padding:clamp(60px,10vh,80px) clamp(24px,5vw,48px) clamp(40px,8vh,60px);
+  }
+  .mobile-menu a{font-family:var(--serif);font-size:clamp(1.4rem,4vw,1.8rem);color:var(--on-dark);padding:clamp(12px,2vh,16px) clamp(20px,4vw,32px);transition:color .3s var(--ease)}
+  .mobile-menu a:hover{color:#fff}
+  .mobile-menu .btn{margin-top:clamp(16px,3vh,24px);color:#fff;width:auto;min-width:240px}
+  .mm-close{position:absolute;top:clamp(16px,3vw,24px);right:clamp(16px,3vw,24px);background:none;border:none;color:var(--on-dark);cursor:pointer;padding:clamp(8px,1.5vw,12px);transition:color .3s var(--ease)}
+  .mm-close:hover{color:#fff}
+  .mm-close svg{width:clamp(26px,5vw,30px);height:clamp(26px,5vw,30px)}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav" aria-label="Navegação principal">
+  <a class="brand" href="#topo" aria-label="Mestra Natureza — início">
+    <img src="logo mestra.png" alt="Instituto Mestra Natureza" class="brand-logo">
+  </a>
+  <div class="nav-links">
+    <a href="#sobre-o-curso">O Curso</a>
+    <a href="#modulos">Capítulos</a>
+    <a href="#para-quem">Para quem é</a>
+    <a href="#investimento">Investimento</a>
+    <a href="#duvidas">Dúvidas</a>
+  </div>
+  <div class="nav-cta">
+    <a href="https://pay.kiwify.com.br/I6eGGU3" class="btn" target="_blank" rel="noopener noreferrer">
+      <span>Inscreva-se</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mm-close" id="mmClose" aria-label="Fechar menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <a href="#sobre-o-curso">O Curso</a>
+  <a href="#modulos">Capítulos</a>
+  <a href="#para-quem">Para quem é</a>
+  <a href="#investimento">Investimento</a>
+  <a href="#duvidas">Dúvidas</a>
+  <a href="https://pay.kiwify.com.br/I6eGGU3" class="btn" target="_blank" rel="noopener noreferrer">Garantir Vaga</a>
+</div>
+
+<!-- ============ 1. HERO ============ -->
+<header class="hero" id="topo">
+  <video autoplay loop muted playsinline class="hero-video" poster="">
+    <source src="https://res.cloudinary.com/dzbmjnlfz/video/upload/v1782776644/hero-site-novo_c49qbg.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="wrap" id="main-content">
+    <span class="kicker">Curso · Instituto Mestra Natureza</span>
+    <h1>Química <em>Aromática</em></h1>
+    <p class="subhead">A Natureza e os Óleos Essenciais</p>
+    <p class="desc">Neste curso imersivo, você navegará pelo universo fascinante das plantas aromáticas e dos óleos essenciais, desvendando a ciência por trás de cada aroma e seus efeitos, com um toque de poesia e sem complicação.</p>
+    <div class="hero-actions">
+      <a href="#investimento" class="btn">
+        Desvende os aromas
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#sobre-o-curso" class="btn btn-ghost">Conhecer o curso</a>
+    </div>
+    <div class="hero-meta">
+      <div><div class="n">16</div><div class="l">Aulas em Vídeo</div></div>
+      <div><div class="n">15h</div><div class="l">De Conteúdo</div></div>
+      <div><div class="n">2</div><div class="l">Módulos</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="#F4EFE5" d="M0,30 C240,60 480,0 720,24 C960,48 1200,8 1440,34 L1440,60 L0,60 Z"/></svg></div>
+
+<!-- ============ 2. CONEXÃO ============ -->
+<section class="conexao">
+  <div class="wrap reveal">
+    <span class="kicker center">A Química da Vida</span>
+    <h2 class="h-section">A ciência por trás<br><span class="accent">de cada aroma</span></h2>
+    <p>Os óleos essenciais não são mágicos — são pura química e natureza trabalhando em harmonia. Por muito tempo, entender seus efeitos terapêuticos exigia decifrar manuais complexos e jargões difíceis.</p>
+    <p>Nós unimos a ciência exata à sensibilidade da aromaterapia, traduzindo o comportamento das moléculas em um aprendizado leve, direto e transformador.</p>
+    <p>Compreenda a essência de tudo que você respira, cheira e aplica.</p>
+  </div>
+</section>
+
+<!-- ============ 3. O QUE É ============ -->
+<section class="o-que-sao">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="kicker">Biofilosofia e Ciência</span>
+      <h2 class="h-section">Do básico ao<br><span class="accent">avançado</span></h2>
+      <p>Entender a química não precisa ser um obstáculo. Nossa proposta é guiar você pela alquimia em cada aroma, desmistificando os fundamentos e propriedades que formam as plantas aromáticas.</p>
+      <p>Você explorará terpenoides, polaridade, grupos funcionais e o poder oculto das plantas, entendendo exatamente por que (e como) cada gota de óleo essencial age no corpo e no ambiente.</p>
+      <p><strong>A química nunca foi tão poética e acessível.</strong></p>
+    </div>
+    <div class="figure-organic reveal">
+      <div class="frame">
+        <img src="assets/extracted_images/slides aula 1 Destravando a Quimica_page5_img2.jpeg" alt="Química dos aromas estrutural" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="#16301F" d="M0,34 C240,8 480,48 720,24 C960,0 1200,54 1440,28 L1440,60 L0,60 Z"/></svg></div>
+
+<!-- ============ 4. APRESENTAÇÃO ============ -->
+<section class="curso" id="sobre-o-curso">
+  <div class="wrap center">
+    <div class="reveal">
+      <span class="kicker center">Como funciona</span>
+      <h2 class="h-section">O mapa para a <span class="accent">compreensão dos óleos</span></h2>
+      <p class="lead">Combinando embasamento científico sólido com aplicações práticas reais, o curso é estruturado para transformar a forma como você escolhe e usa seus óleos essenciais.</p>
+    </div>
+    <div class="destaques">
+      <div class="d-card reveal">
+        <div class="d-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m23 7-7 5 7 5V7zM14 5H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/></svg></div>
+        <h3>16 Aulas em Vídeo</h3>
+        <p>15 horas de aulas gravadas, divididas em dois grandes módulos progressivos.</p>
+      </div>
+      <div class="d-card reveal">
+        <div class="d-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+        <h3>Acesso imediato</h3>
+        <p>Acesso às aulas assim que sua inscrição é confirmada na plataforma.</p>
+      </div>
+      <div class="d-card reveal">
+        <div class="d-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-4z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Segurança total</h3>
+        <p>Entenda a toxicidade, dosagens e os limites para a aplicação correta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. MÓDULOS ============ -->
+<section class="modulos" id="modulos">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker center">O programa</span>
+      <h2 class="h-section">O que você vai <span class="accent">aprender</span></h2>
+      <p class="lead" style="margin:0 auto">De átomos e polaridade até inteligência vegetal: uma jornada completa.</p>
+    </div>
+    <div class="mod-grid">
+      <article class="mod reveal">
+        <span class="mod-num">Módulo 01</span>
+        <h3>Destravando a Química dos Óleos Essenciais</h3>
+        <ul>
+          <li>Átomos, Moléculas e Aromas</li>
+          <li>A Vida das Plantas e os Óleos Essenciais</li>
+          <li>O Comportamento das Moléculas Aromáticas</li>
+          <li>Solubilidade e Polaridade</li>
+          <li>A Composição Química e os efeitos dos Óleos</li>
+          <li>A Vida na Terra e as Plantas Aromáticas</li>
+          <li>Sobre Terpenoides e Grupos Funcionais</li>
+          <li>Toxicidade dos Óleos Essenciais</li>
+        </ul>
+      </article>
+      <article class="mod reveal">
+        <span class="mod-num">Módulo 02</span>
+        <h3>Descomplicando a Química dos Óleos Essenciais</h3>
+        <ul>
+          <li>Aprofundamento: Átomos, Moléculas e Aromas 2 e 3</li>
+          <li>Estudos, Artigos e Moléculas Aromáticas</li>
+          <li>O Poder Oculto das Plantas</li>
+          <li>Química, Corpo e Interpretação: A Inteligência Vegetal</li>
+          <li>Grupos Funcionais, a Alquimia em Cada Aroma (Partes 1 e 2)</li>
+          <li>Oxidação, Degradação e Recapitulação Final</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. PARA QUEM É ============ -->
+<section class="para-quem" id="para-quem">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker center">Para quem é este convite</span>
+      <h2 class="h-section">Conhecimento que se <span class="accent">aplica</span></h2>
+    </div>
+    <div class="perfis">
+      <div class="perfil reveal">
+        <div class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <h3>Aromaterapeutas</h3>
+        <p>Aprofunde sua base técnica para criar sinergias mais seguras e eficazes.</p>
+      </div>
+      <div class="perfil reveal">
+        <div class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Empreendedores</h3>
+        <p>Crie produtos cosméticos naturais e perfumaria baseando-se em fatos científicos.</p>
+      </div>
+      <div class="perfil reveal">
+        <div class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+        <h3>Estudantes</h3>
+        <p>Entenda a química orgânica de forma leve, aplicada e com muito propósito.</p>
+      </div>
+      <div class="perfil reveal">
+        <div class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <h3>Amantes da Natureza</h3>
+        <p>Expanda sua visão sobre a inteligência vegetal e como as plantas se comunicam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. INVESTIMENTO ============ -->
+<section class="investimento" id="investimento">
+  <div class="wrap reveal">
+    <span class="kicker center">Seu investimento</span>
+    <h2 class="h-section">Dê o próximo <span class="accent">passo</span></h2>
+    
+    <div class="price-card">
+      <span class="tag">Curso Completo</span>
+      <h3>Química Aromática</h3>
+      <p class="desc">A Natureza e os Óleos Essenciais</p>
+      <div class="price-val"><small>R$</small>97,00</div>
+      <a href="https://pay.kiwify.com.br/I6eGGU3" class="btn" target="_blank" rel="noopener noreferrer">
+        Fazer minha inscrição
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <ul class="pay-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Cartão de crédito (Até 10x)</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Pagamento via Pix à vista</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Parcelamento Inteligente</li>
+      </ul>
+      <div class="secure">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Pagamento 100% seguro pela Kiwify
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. FAQ ============ -->
+<section class="faq" id="duvidas">
+  <div class="wrap reveal">
+    <span class="kicker center">Dúvidas Frequentes</span>
+    <h2 class="h-section center">Tudo que você precisa <span class="accent">saber</span></h2>
+    
+    <div style="margin-top:clamp(28px,4vw,40px)">
+      <details class="faq-item" name="faq">
+        <summary>O curso tem certificado?</summary>
+        <p>Sim, ao final do curso você recebe um certificado de conclusão com a carga horária detalhada.</p>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>Por quanto tempo tenho acesso?</summary>
+        <p>Você terá acesso vitalício ao conteúdo do curso e a todas as futuras atualizações da plataforma.</p>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>Preciso de conhecimento prévio em química?</summary>
+        <p>Não! O curso foi desenhado para ir do absoluto zero (conceitos fundamentais de átomos) até o avançado, numa linguagem clara, sem jargões complicados.</p>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>Como posso tirar minhas dúvidas?</summary>
+        <p>Você terá acesso direto ao suporte na plataforma da Kiwify, onde suas perguntas serão respondidas pela nossa equipe.</p>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>Quais as formas de pagamento?</summary>
+        <p>Você pode pagar via Cartão de Crédito em até 10x, PIX à vista ou utilizar o Parcelamento Inteligente caso não tenha limite total no cartão.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <img src="logo mestra.png" alt="Instituto Mestra Natureza" class="brand-logo">
+    </div>
+    <p>&copy; 2026 Instituto Mestra Natureza. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  // Simple interactions
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 50) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  const btnOpen = document.getElementById('navToggle');
+  const btnClose = document.getElementById('mmClose');
+  const menu = document.getElementById('mobileMenu');
+  
+  btnOpen.addEventListener('click', () => menu.classList.add('open'));
+  btnClose.addEventListener('click', () => menu.classList.remove('open'));
+  menu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => menu.classList.remove('open'));
+  });
+
+  // Reveal observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.classList.add('in');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
